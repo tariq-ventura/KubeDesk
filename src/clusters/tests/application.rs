@@ -13,21 +13,20 @@ mod tests {
     #[async_trait]
     impl ContextRepository for FakeContextRepository {
         async fn list(&self) -> Result<Vec<ClusterContext>, KubernetesError> {
-            let mut context: Vec<ClusterContext> = vec![];
-
-            context.push(ClusterContext {
-                name: String::from("cluster-1"),
-                cluster: String::from("cluster-1"),
-                namespace: String::from("default"),
-                is_current: true,
-            });
-
-            context.push(ClusterContext {
-                name: String::from("cluster-2"),
-                cluster: String::from("cluster-2"),
-                namespace: String::from("default"),
-                is_current: false,
-            });
+            let mut context: Vec<ClusterContext> = vec![
+                ClusterContext {
+                    name: String::from("cluster-1"),
+                    cluster: String::from("cluster-1"),
+                    namespace: String::from("default"),
+                    is_current: true,     
+                }, 
+                ClusterContext {
+                    name: String::from("cluster-2"),
+                    cluster: String::from("cluster-2"),
+                    namespace: String::from("default"),
+                    is_current: false,
+                }
+            ];
 
             context.sort_by(|a, b| a.name.cmp(&b.name));
             Ok(context)
@@ -106,7 +105,7 @@ mod tests {
             .get("cluster-3")
             .await
             .expect("no se esperaba un contexto");
-        assert_eq!(context.is_some(), false);
+        assert!(!context.is_some());
     }
 
     #[tokio::test]

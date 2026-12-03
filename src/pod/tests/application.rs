@@ -22,25 +22,24 @@ mod tests {
                 return Err(KubernetesError::ContextNotFound(context.to_string()));
             }
 
-            let mut pods: Vec<PodSummary> = vec![];
-
-            pods.push(PodSummary {
-                name: String::from("pod1"),
-                namespace: namespace.to_string(),
-                phase: String::from("running"),
-                ready_containers: 2,
-                total_containers: 2,
-                restarts: 0,
-            });
-
-            pods.push(PodSummary {
-                name: String::from("pod2"),
-                namespace: namespace.to_string(),
-                phase: String::from("running"),
-                ready_containers: 2,
-                total_containers: 2,
-                restarts: 0,
-            });
+            let pods: Vec<PodSummary> = vec![
+                PodSummary {
+                    name: String::from("pod1"),
+                    namespace: namespace.to_string(),
+                    phase: String::from("running"),
+                    ready_containers: 2,
+                    total_containers: 2,
+                    restarts: 0,
+                },
+                PodSummary {
+                    name: String::from("pod2"),
+                    namespace: namespace.to_string(),
+                    phase: String::from("running"),
+                    ready_containers: 2,
+                    total_containers: 2,
+                    restarts: 0,
+                }
+            ];
 
             Ok(pods)
         }

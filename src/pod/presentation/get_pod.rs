@@ -41,7 +41,7 @@ impl From<PodDetails> for PodDetailsResponse {
         let containers = pod
             .containers
             .into_iter()
-            .map(|c| ContainerResponse::from(c))
+            .map(ContainerResponse::from)
             .collect();
 
         Self {
@@ -50,7 +50,7 @@ impl From<PodDetails> for PodDetailsResponse {
             phase: pod.phase,
             node_name: pod.node_name,
             pod_ip: pod.pod_ip,
-            containers: containers,
+            containers,
         }
     }
 }
