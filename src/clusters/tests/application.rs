@@ -19,7 +19,7 @@ mod tests {
                     cluster: String::from("cluster-1"),
                     namespace: String::from("default"),
                     is_current: true,
-                }, 
+                },
                 ClusterContext {
                     name: String::from("cluster-2"),
                     cluster: String::from("cluster-2"),
