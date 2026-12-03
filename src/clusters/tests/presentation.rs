@@ -2,12 +2,12 @@
 mod tests {
     use std::sync::Arc;
 
-use async_trait::async_trait;
+    use async_trait::async_trait;
     use axum::body::Body;
-use axum::extract::Request;
-use axum::http::StatusCode;
-use axum::{Router};
-use tower::ServiceExt;
+    use axum::extract::Request;
+    use axum::http::StatusCode;
+    use axum::{Router};
+    use tower::ServiceExt;
 
     use crate::clusters::application::cluster_repository::{ContextRepository, ContextService};
     use crate::clusters::domain::cluster_context::ClusterContext;

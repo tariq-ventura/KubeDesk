@@ -1,7 +1,7 @@
-pub(crate) mod application;
-pub(crate) mod domain;
-pub(crate) mod infrastructure;
-pub(crate) mod presentation;
+pub(in crate::clusters) mod application;
+pub(in crate::clusters) mod domain;
+pub(in crate::clusters) mod infrastructure;
+pub(in crate::clusters) mod presentation;
 mod tests;
 
 use std::sync::Arc;
@@ -16,5 +16,5 @@ pub fn cluster_router() -> Router {
     let context_service = ContextService::new(config_repo);
 
     Router::new()
-        .nest("/contexts", contexts_router(context_service))
+        .merge(contexts_router(context_service))
 }
