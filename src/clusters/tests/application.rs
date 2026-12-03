@@ -18,14 +18,14 @@ mod tests {
                     name: String::from("cluster-1"),
                     cluster: String::from("cluster-1"),
                     namespace: String::from("default"),
-                    is_current: true,     
+                    is_current: true,
                 }, 
                 ClusterContext {
                     name: String::from("cluster-2"),
                     cluster: String::from("cluster-2"),
                     namespace: String::from("default"),
                     is_current: false,
-                }
+                },
             ];
 
             context.sort_by(|a, b| a.name.cmp(&b.name));

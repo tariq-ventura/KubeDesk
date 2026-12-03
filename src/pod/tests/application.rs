@@ -38,7 +38,7 @@ mod tests {
                     ready_containers: 2,
                     total_containers: 2,
                     restarts: 0,
-                }
+                },
             ];
 
             Ok(pods)
