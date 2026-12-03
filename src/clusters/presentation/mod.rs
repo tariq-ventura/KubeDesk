@@ -1,9 +1,11 @@
 pub(in crate::clusters) mod list_contexts;
+pub(in crate::clusters) mod get_context;
 
 use axum::{Router, routing::get};
 
 use crate::clusters::application::cluster_repository::ContextService;
 use crate::clusters::domain::cluster_context::ClusterContext;
+use crate::clusters::presentation::get_context::get_context;
 use crate::clusters::presentation::list_contexts::list_contexts;
 use serde::Serialize;
 
@@ -34,6 +36,7 @@ impl From<ClusterContext> for ContextResponse {
 pub(in crate::clusters) fn contexts_router(context_service: ContextService) -> Router {
     Router::new()
         .route("/", get(list_contexts))
+        .route("/{name}", get(get_context))
         .with_state(AppState {
             contexts: context_service,
         })

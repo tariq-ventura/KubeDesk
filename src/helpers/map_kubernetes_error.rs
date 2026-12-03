@@ -5,7 +5,7 @@ use crate::helpers::kubernetes_errors::KubernetesError;
 
 #[derive(Serialize)]
 pub struct ErrorResponse {
-    error: &'static str,
+    pub error: &'static str,
 }
 
 pub type ApiError = (StatusCode, Json<ErrorResponse>);
