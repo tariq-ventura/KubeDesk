@@ -4,6 +4,7 @@ use axum::{Json};
 use serde::Serialize;
 
 use crate::clusters;
+use crate::pod::pods_router;
 
 #[derive(Serialize)]
 struct HealthResponse {
@@ -17,5 +18,6 @@ async fn health() -> Json<HealthResponse> {
 pub fn main_router() -> Router {
     Router::new()
         .nest("/api/v1/clusters",clusters::cluster_router())
+        .nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", pods_router())
         .route("/healthz", get(health))
 }
