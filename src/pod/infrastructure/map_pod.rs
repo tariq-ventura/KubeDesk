@@ -1,7 +1,7 @@
 use k8s_openapi::api::core::v1::Pod;
 
 use crate::pod::domain::pod::PodSummary;
-use kube::{ResourceExt};
+use kube::ResourceExt;
 
 pub(in crate::pod::infrastructure) fn map_pod(pod: &Pod, fallback_namespace: &str) -> PodSummary {
     let name = pod.name_any();

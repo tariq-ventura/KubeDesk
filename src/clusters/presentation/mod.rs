@@ -1,5 +1,5 @@
-pub(in crate::clusters) mod list_contexts;
 pub(in crate::clusters) mod get_context;
+pub(in crate::clusters) mod list_contexts;
 
 use axum::{Router, routing::get};
 

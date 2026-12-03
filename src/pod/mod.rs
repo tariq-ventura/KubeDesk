@@ -4,8 +4,8 @@ pub(in crate::pod) mod infrastructure;
 pub(in crate::pod) mod presentation;
 mod tests;
 
+use axum::Router;
 use std::sync::Arc;
-use axum::{Router};
 
 use crate::pod::application::pod::PodService;
 use crate::pod::infrastructure::pod::KubernetesPodRepository;
@@ -14,6 +14,5 @@ use crate::pod::presentation::pod_router;
 pub fn pods_router() -> Router {
     let pod_service = PodService::new(Arc::new(KubernetesPodRepository));
 
-    Router::new()
-        .merge(pod_router(pod_service))
+    Router::new().merge(pod_router(pod_service))
 }

@@ -2,10 +2,10 @@ use axum::extract::Path;
 use axum::{Json, extract::State};
 use serde::Serialize;
 
-use crate::pod::domain::pod::PodSummary;
-use crate::pod::presentation::AppState;
 use crate::helpers::map_kubernetes_error::ApiError;
 use crate::helpers::map_kubernetes_error::map_kubernetes_error;
+use crate::pod::domain::pod::PodSummary;
+use crate::pod::presentation::AppState;
 
 #[derive(Serialize)]
 pub(in crate::pod) struct PodResponse {
@@ -29,7 +29,6 @@ impl From<PodSummary> for PodResponse {
         }
     }
 }
-
 
 pub(in crate::pod) async fn list_pods(
     Path((context, namespace)): Path<(String, String)>,

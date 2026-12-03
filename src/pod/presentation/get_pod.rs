@@ -1,11 +1,11 @@
 use axum::{Json, extract::Path, extract::State};
 use serde::Serialize;
 
+use crate::helpers::map_kubernetes_error::ApiError;
+use crate::helpers::map_kubernetes_error::map_kubernetes_error;
 use crate::pod::domain::pod_details::ContainerSummary;
 use crate::pod::domain::pod_details::PodDetails;
 use crate::pod::presentation::AppState;
-use crate::helpers::map_kubernetes_error::ApiError;
-use crate::helpers::map_kubernetes_error::map_kubernetes_error;
 
 #[derive(Serialize)]
 pub(in crate::pod) struct ContainerResponse {

@@ -1,6 +1,6 @@
+use axum::Json;
 use axum::Router;
 use axum::routing::get;
-use axum::{Json};
 use serde::Serialize;
 
 use crate::clusters;
@@ -17,7 +17,10 @@ async fn health() -> Json<HealthResponse> {
 
 pub fn main_router() -> Router {
     Router::new()
-        .nest("/api/v1/clusters",clusters::cluster_router())
-        .nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", pods_router())
+        .nest("/api/v1/clusters", clusters::cluster_router())
+        .nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            pods_router(),
+        )
         .route("/healthz", get(health))
 }

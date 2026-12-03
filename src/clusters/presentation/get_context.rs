@@ -1,10 +1,10 @@
-use axum::{Json, extract::State};
 use axum::extract::Path;
+use axum::{Json, extract::State};
 
+use crate::clusters::presentation::AppState;
+use crate::clusters::presentation::ContextResponse;
 use crate::helpers::kubernetes_errors::KubernetesError;
 use crate::helpers::map_kubernetes_error::{ApiError, map_kubernetes_error};
-use crate::clusters::presentation::ContextResponse;
-use crate::clusters::presentation::AppState;
 
 pub(in crate::clusters) async fn get_context(
     Path(name): Path<String>,
@@ -18,7 +18,7 @@ pub(in crate::clusters) async fn get_context(
 
     match result {
         Some(context) => Ok(Json(ContextResponse::from(context))),
-        
-        None => Err(map_kubernetes_error(KubernetesError::ContextNotFound(name)))
+
+        None => Err(map_kubernetes_error(KubernetesError::ContextNotFound(name))),
     }
 }

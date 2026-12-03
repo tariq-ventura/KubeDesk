@@ -1,10 +1,13 @@
 use k8s_openapi::api::core::v1::Pod;
-use kube::{ResourceExt};
+use kube::ResourceExt;
 
-use crate::pod::domain::pod_details::PodDetails;
 use crate::pod::domain::pod_details::ContainerSummary;
+use crate::pod::domain::pod_details::PodDetails;
 
-pub(in crate::pod::infrastructure) fn map_pod_details(pod: &Pod, fallback_namespace: &str) -> PodDetails {
+pub(in crate::pod::infrastructure) fn map_pod_details(
+    pod: &Pod,
+    fallback_namespace: &str,
+) -> PodDetails {
     let name = pod.name_any();
 
     let namespace = pod

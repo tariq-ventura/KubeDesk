@@ -5,14 +5,13 @@ mod tests {
     use std::sync::Arc;
     use tower::ServiceExt;
 
-    use crate::pod::PodService;
-    use crate::pod::domain::pod::PodSummary;
-    use crate::pod::domain::pod_details::PodDetails;
-    use crate::pod::domain::pod_details::ContainerSummary;
-    use crate::pod::application::pod::PodRepository;
-    use crate::pod::pod_router;
     use crate::helpers::kubernetes_errors::KubernetesError;
-    
+    use crate::pod::PodService;
+    use crate::pod::application::pod::PodRepository;
+    use crate::pod::domain::pod::PodSummary;
+    use crate::pod::domain::pod_details::ContainerSummary;
+    use crate::pod::domain::pod_details::PodDetails;
+    use crate::pod::pod_router;
 
     struct FakePodRepository;
 
@@ -84,14 +83,15 @@ mod tests {
     }
 
     fn test_router() -> Router {
-        pod_router(
-            PodService::new(Arc::new(FakePodRepository))
-        )
+        pod_router(PodService::new(Arc::new(FakePodRepository)))
     }
 
     #[tokio::test]
     async fn http_list_pods_success() {
-        let app = Router::new().nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", test_router());
+        let app = Router::new().nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            test_router(),
+        );
 
         let request = Request::builder()
             .uri("/api/v1/clusters/gke-development/namespaces/wordpress/pods")
@@ -115,7 +115,10 @@ mod tests {
 
     #[tokio::test]
     async fn http_list_pods_repository_error() {
-        let app = Router::new().nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", test_router());
+        let app = Router::new().nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            test_router(),
+        );
 
         let request = Request::builder()
             .uri("/api/v1/clusters/contexto-invalido/namespaces/wordpress/pods")
@@ -137,7 +140,10 @@ mod tests {
 
     #[tokio::test]
     async fn http_list_pods_forbidden() {
-        let app = Router::new().nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", test_router());
+        let app = Router::new().nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            test_router(),
+        );
 
         let request = Request::builder()
             .uri("/api/v1/clusters/forbidden-context/namespaces/wordpress/pods")
@@ -162,8 +168,10 @@ mod tests {
 
     #[tokio::test]
     async fn http_get_pod_success() {
-        let app = Router::new().nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", test_router());
-
+        let app = Router::new().nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            test_router(),
+        );
 
         let request = Request::builder()
             .uri("/api/v1/clusters/gke-development/namespaces/wordpress/pods/pod-1")
@@ -194,7 +202,10 @@ mod tests {
 
     #[tokio::test]
     async fn http_get_pod_not_found() {
-        let app = Router::new().nest("/api/v1/clusters/{name}/namespaces/{namespace}/pods", test_router());
+        let app = Router::new().nest(
+            "/api/v1/clusters/{name}/namespaces/{namespace}/pods",
+            test_router(),
+        );
 
         let request = Request::builder()
             .uri("/api/v1/clusters/gke-development/namespaces/wordpress/pods/no-existe")
