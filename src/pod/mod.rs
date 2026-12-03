@@ -1,2 +1,3 @@
-pub mod domain;
-pub mod application;
+mod application;
+mod domain;
+mod tests;

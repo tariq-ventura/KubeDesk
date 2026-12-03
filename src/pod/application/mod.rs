@@ -1,1 +1,1 @@
-pub mod pod;
+pub(in crate::pod) mod pod;

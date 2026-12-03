@@ -1,14 +1,18 @@
 #[cfg(test)]
 mod tests {
+    use async_trait::async_trait;
     use std::sync::Arc;
-    use crate::context::cluster_context::ClusterContext;
-    use crate::context::cluster_repository::ContextRepository;
-    use crate::context::cluster_repository::ContextService;
+
+    use crate::clusters::application::cluster_repository::ContextRepository;
+    use crate::clusters::application::cluster_repository::ContextService;
+    use crate::clusters::domain::cluster_context::ClusterContext;
+    use crate::helpers::kubernetes_errors::KubernetesError;
 
     struct FakeContextRepository;
 
+    #[async_trait]
     impl ContextRepository for FakeContextRepository {
-        fn list(&self) -> Result<Vec<ClusterContext>, String> {
+        async fn list(&self) -> Result<Vec<ClusterContext>, KubernetesError> {
             let mut context: Vec<ClusterContext> = vec![];
 
             context.push(ClusterContext {
@@ -32,28 +36,29 @@ mod tests {
 
     struct FakeErrorRepository;
 
+    #[async_trait]
     impl ContextRepository for FakeErrorRepository {
-        fn list(&self) -> Result<Vec<ClusterContext>, String> {
-            Err("error simulado".to_string())
+        async fn list(&self) -> Result<Vec<ClusterContext>, KubernetesError> {
+            Err(KubernetesError::Internal("error simulado".to_string()))
         }
     }
 
-    #[test]
-    fn list_contexts() {
+    #[tokio::test]
+    async fn list_contexts() {
         let repository = Arc::new(FakeContextRepository);
         let service = ContextService::new(repository);
 
-        let contexts = service.list().expect("Se esperaba obtener contextos");
+        let contexts = service.list().await.expect("Se esperaba obtener contextos");
 
         assert_eq!(contexts.len(), 2);
     }
 
-    #[test]
-    fn current_context() {
+    #[tokio::test]
+    async fn current_context() {
         let repository = Arc::new(FakeContextRepository);
         let service = ContextService::new(repository);
 
-        let contexts = service.list().expect("Se esperaba obtener contextos");
+        let contexts = service.list().await.expect("Se esperaba obtener contextos");
 
         let current: Vec<&ClusterContext> = contexts
             .iter()
@@ -64,23 +69,27 @@ mod tests {
         assert_eq!(current[0].name, "cluster-1");
     }
 
-    #[test]
-    fn repository_error() {
+    #[tokio::test]
+    async fn repository_error() {
         let repository = Arc::new(FakeErrorRepository);
         let service = ContextService::new(repository);
 
-        let contexts = service.list().expect_err("error simulado");
+        let contexts = service.list().await.expect_err("error simulado");
 
-        assert_eq!(contexts, "error simulado");
+        assert_eq!(
+            contexts,
+            KubernetesError::Internal("error simulado".to_string())
+        );
     }
 
-    #[test]
-    fn get_existing_context() {
+    #[tokio::test]
+    async fn get_existing_context() {
         let repository = Arc::new(FakeContextRepository);
         let service = ContextService::new(repository);
 
         let context = service
             .get("cluster-1")
+            .await
             .expect("Error consultando repositorio")
             .expect("El contexto debería existir");
 
@@ -88,24 +97,28 @@ mod tests {
         assert!(context.is_current);
     }
 
-    #[test]
-    fn get_missing_context() {
+    #[tokio::test]
+    async fn get_missing_context() {
         let repository = Arc::new(FakeContextRepository);
         let service = ContextService::new(repository);
 
         let context = service
             .get("cluster-3")
+            .await
             .expect("no se esperaba un contexto");
         assert_eq!(context.is_some(), false);
     }
 
-    #[test]
-    fn get_context_repository_error() {
+    #[tokio::test]
+    async fn get_context_repository_error() {
         let repository = Arc::new(FakeErrorRepository);
         let service = ContextService::new(repository);
 
-        let contexts = service.get("cluster-1").expect_err("error simulado");
+        let contexts = service.get("cluster-1").await.expect_err("error simulado");
 
-        assert_eq!(contexts, "error simulado");
+        assert_eq!(
+            contexts,
+            KubernetesError::Internal("error simulado".to_string())
+        );
     }
 }

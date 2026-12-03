@@ -44,7 +44,4 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run unit tests
-        run: cargo test --workspace --lib --bins --all-features --locked
-
-      - name: Run integration tests
-        run: cargo test --workspace --tests --all-features --locked
+        run: cargo test

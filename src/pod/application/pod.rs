@@ -1,12 +1,12 @@
-use std::sync::Arc;
 use async_trait::async_trait;
+use std::sync::Arc;
 
 use crate::helpers::kubernetes_errors::KubernetesError;
 use crate::pod::domain::pod::PodSummary;
 use crate::pod::domain::pod_details::PodDetails;
 
 #[async_trait]
-pub trait PodRepository: Send + Sync {
+pub(in crate::pod) trait PodRepository: Send + Sync {
     async fn list(
         &self,
         context: &str,
@@ -22,16 +22,16 @@ pub trait PodRepository: Send + Sync {
 }
 
 #[derive(Clone)]
-pub struct PodService {
+pub(in crate::pod) struct PodService {
     repository: Arc<dyn PodRepository>,
 }
 
 impl PodService {
-    pub fn new(repository: Arc<dyn PodRepository>) -> Self {
+    pub(in crate::pod) fn new(repository: Arc<dyn PodRepository>) -> Self {
         Self { repository }
     }
 
-    pub async fn list(
+    pub(in crate::pod) async fn list(
         &self,
         context: &str,
         namespace: &str,
@@ -39,7 +39,7 @@ impl PodService {
         self.repository.list(context, namespace).await
     }
 
-    pub async fn get(
+    pub(in crate::pod) async fn get(
         &self,
         context: &str,
         namespace: &str,

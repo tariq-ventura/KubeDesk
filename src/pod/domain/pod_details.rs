@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ContainerSummary {
+pub(in crate::pod) struct ContainerSummary {
     pub name: String,
     pub image: String,
     pub ready: bool,
@@ -7,7 +7,7 @@ pub struct ContainerSummary {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PodDetails {
+pub(in crate::pod) struct PodDetails {
     pub name: String,
     pub namespace: String,
     pub phase: String,

@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ClusterContext {
+pub(in crate::clusters) struct ClusterContext {
     pub name: String,
     pub cluster: String,
     pub namespace: String,

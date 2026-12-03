@@ -1,13 +1,13 @@
 #[cfg(test)]
 mod tests {
-    use std::sync::Arc;
-    use async_trait::async_trait;
     use crate::helpers::kubernetes_errors::KubernetesError;
-    use crate::pod::domain::pod::PodSummary;
-    use crate::pod::domain::pod_details::PodDetails;
     use crate::pod::application::pod::PodRepository;
-    use crate::pod::domain::pod_details::ContainerSummary;
     use crate::pod::application::pod::PodService;
+    use crate::pod::domain::pod::PodSummary;
+    use crate::pod::domain::pod_details::ContainerSummary;
+    use crate::pod::domain::pod_details::PodDetails;
+    use async_trait::async_trait;
+    use std::sync::Arc;
 
     struct FakePodRepository;
 
