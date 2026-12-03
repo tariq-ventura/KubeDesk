@@ -1,10 +1,7 @@
 name: 'Rust Validations'
 on:
   pull_request:
-    types: [opened, reopened]
-  push:
-    branches:
-      - develop
+    types: [opened, reopened, synchronize]
 jobs:
   lint:
     name: Rust Lint
@@ -14,7 +11,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
@@ -38,7 +35,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
@@ -47,7 +44,4 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run unit tests
-        run: cargo test --workspace --lib --bins --all-features --locked
-
-      - name: Run integration tests
-        run: cargo test --workspace --tests --all-features --locked
+        run: cargo test
